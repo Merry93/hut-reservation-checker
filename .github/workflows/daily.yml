@@ -19,9 +19,9 @@ on:
         default: '[{"arrivalDate":"11.07.2025","departureDate":"12.07.2025"}]'
 
 env:  # Top-level defaults (used for cron runs)
-  DEFAULT_HUTS: '150'
-  DEFAULT_FREE_BEDS: '3'
-  DEFAULT_DATES: '[{"arrivalDate":"11.07.2025","departureDate":"12.07.2025"}, {"arrivalDate":"12.07.2025","departureDate":"13.07.2025"}]'
+  DEFAULT_HUTS: '149,150'
+  DEFAULT_FREE_BEDS: '2'
+  DEFAULT_DATES: '[{"arrivalDate":"19.06.2027","departureDate":"20.06.2027"}]'
 
 jobs:
   check-availability:

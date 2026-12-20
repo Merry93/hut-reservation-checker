@@ -76,8 +76,14 @@ def check_availability(hut_id, hut_name, categories, arrival, departure):
             else:
                 print(f"{arrival}–{departure} | {hut_name} ({category_label}): Only {free_beds} beds availble — no notification.")
 
+    except requests.HTTPError as e:
+        response_body = e.response.text if e.response is not None else ""
+        print(
+            f"Error checking availability for {hut_name} {arrival}–{departure}: "
+            f"{e}. API response: {response_body}"
+        )
     except requests.RequestException as e:
-        print(f"Error checking availability for {hut_name} ({category_label}) {arrival}–{departure}: {e}")
+        print(f"Error checking availability for {hut_name} {arrival}–{departure}: {e}")
 
 def send_discord_notification(hut_name, arrival, departure, category_label, free_places):
     message = {
